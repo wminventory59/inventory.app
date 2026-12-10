@@ -1,8 +1,3 @@
-// Client-side authentication check
-if (sessionStorage.getItem("authenticated") !== "true") {
-  window.location.href = "login.html";
-}
-
 // Global array to store inventory items
 let inventoryItems = [];
 
