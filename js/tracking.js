@@ -1,10 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Client-side authentication check
-  if (sessionStorage.getItem('authenticated') !== 'true') {
-    window.location.href = 'login.html';
-    return; // Stop further script execution
-  }
-
   const trackingLogBody = document.getElementById("tracking-log-body");
   const exportExcelBtn = document.getElementById("export-excel-btn");
 
@@ -223,7 +217,7 @@ document.addEventListener("DOMContentLoaded", () => {
           // Save to local storage
           localStorage.setItem(
             "inventoryCounts",
-            JSON.stringify(inventoryCounts)
+            JSON.stringify(allCounts)
           );
 
           // Re-render the entire table to exit edit mode
@@ -236,7 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } else if (target.classList.contains("btn-delete")) {
         // --- Delete Entry ---
         if (confirm("Are you sure you want to delete this entry?")) {
-          const updatedCounts = inventoryCounts.filter(
+          const updatedCounts = allCounts.filter(
             (item) => item.Timestamp != timestamp
           );
           localStorage.setItem(
